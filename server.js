@@ -30,7 +30,7 @@ app.get('/', (req, res) => {
     <head>
       <title>TaskFlow Cloud System</title>
       <style>
-        body { font-family: Arial, sans-serif; background-color: #f8fafc; padding: 40px; color: #1e293b; }
+        body { font-family: Arial, sans-serif; background-color: #ecfdf5; padding: 40px; color: #1e293b; }
         .container { max-width: 650px; margin: auto; background: white; padding: 30px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
         .badge { background: #0284c7; color: white; padding: 4px 10px; border-radius: 4px; font-size: 12px; text-transform: uppercase; }
         input[type="text"] { width: 70%; padding: 8px; margin-right: 8px; }
@@ -77,6 +77,16 @@ app.get('/api/tasks', (req, res) => {
     environment: APP_ENV,
     totalTasks: tasks.length,
     tasks: tasks
+  });
+});
+
+// 4. Health-check endpoint (v2.0)
+app.get('/api/health', (req, res) => {
+  res.json({
+    service: 'TaskFlow Cloud System',
+    version: '2.0.0',
+    status: 'Healthy',
+    uptimeSeconds: Math.floor(process.uptime())
   });
 });
 
